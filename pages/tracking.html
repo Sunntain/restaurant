@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отслеживание заказа - Gusto Italiano</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Боковое меню -->
+    <nav class="sidebar">
+        <div class="logo-container">
+            <a href="../index.html">
+                <img src="../images/logo.png" alt="Gusto Italiano" class="logo">
+                <h1>Gusto Italiano</h1>
+            </a>
+        </div>
+        
+        <ul class="nav-menu">
+            <li><a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Главная</a></li>
+            <li><a href="menu.html" class="nav-link"><i class="fas fa-utensils"></i> Меню</a></li>
+            <li><a href="promotions.html" class="nav-link"><i class="fas fa-tag"></i> Акции</a></li>
+            <li><a href="cart.html" class="nav-link"><i class="fas fa-shopping-cart"></i> Корзина <span class="cart-count">0</span></a></li>
+            <li><a href="tracking.html" class="nav-link active"><i class="fas fa-shipping-fast"></i> Отслеживание</a></li>
+        </ul>
+        
+        <div class="order-type-selector">
+            <h3>Тип заказа</h3>
+            <div class="order-type-buttons">
+                <button class="order-type-btn active" data-type="delivery">
+                    <i class="fas fa-truck"></i> Доставка
+                </button>
+                <button class="order-type-btn" data-type="restaurant">
+                    <i class="fas fa-utensils"></i> В ресторане
+                </button>
+            </div>
+            
+            <div class="table-selection hidden">
+                <label for="table-number">Номер столика:</label>
+                <select id="table-number">
+                    <option value="1">Столик 1</option>
+                    <option value="2">Столик 2</option>
+                    <option value="3">Столик 3</option>
+                    <option value="4">Столик 4</option>
+                    <option value="5">Столик 5</option>
+                    <option value="6">Столик 6</option>
+                </select>
+            </div>
+            
+            <div class="delivery-info">
+                <p><i class="fas fa-clock"></i> Среднее время доставки: <span id="delivery-time">35-45 мин</span></p>
+                <p><i class="fas fa-clock"></i> Среднее время приготовления: <span id="cooking-time">25-35 мин</span></p>
+            </div>
+        </div>
+        
+        <div class="sidebar-footer">
+            <div class="contact-footer">
+                <p><i class="fas fa-map-marker-alt"></i> ул. Итальянская, 15, Москва</p>
+                <p><i class="fas fa-phone"></i> +7 (495) 123-45-67</p>
+                <p><i class="fas fa-envelope"></i> info@gustoitaliano.ru</p>
+            </div>
+            <p>© 2026 Gusto Italiano</p>
+            <p class="ai-credit">Разработка выполнена с помощью AI в 2026 году</p>
+        </div>
+    </nav>
+
+    <!-- Основной контент -->
+    <main class="main-content">
+        <div class="page-header">
+            <h2>Отслеживание заказа</h2>
+            <p class="page-subtitle">Следите за статусом вашего заказа в реальном времени</p>
+        </div>
+        
+        <div class="track-search">
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="order-search" placeholder="Введите номер заказа (13 цифр)...">
+                    <button id="track-order" class="search-arrow" title="Найти заказ">
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>  
+                <p class="search-note">Или посмотрите все ваши активные заказы ниже</p>
+            </div>
+        </div>
+        
+        <div id="tracking-container" class="tracking-container">
+            <div class="no-orders">
+                <div class="no-orders-icon">
+                    <i class="fas fa-box-open"></i>
+                </div>
+                <h3>У вас пока нет активных заказов</h3>
+                <p>Как только вы сделаете заказ, здесь появится информация о его статусе</p>
+                <div class="no-orders-actions">
+                    <a href="menu.html" class="cta-button">Посмотреть меню</a>
+                    <a href="promotions.html" class="secondary-btn">Посмотреть акции</a>
+                </div>
+            </div>
+            
+            <div id="active-orders" class="hidden">
+                <!-- Активные заказы будут отображаться здесь -->
+            </div>
+            
+            <div id="past-orders" class="hidden">
+                <h3>Завершенные заказы</h3>
+                <div id="past-orders-list" class="orders-list">
+                    <!-- Завершенные заказы будут здесь -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="tracking-info">
+            <div class="info-section">
+                <h3>Статусы заказа</h3>
+                <div class="status-list">
+                    <div class="status-item">
+                        <div class="status-indicator" style="background-color: #ff9800;"></div>
+                        <div class="status-text">
+                            <strong>Обрабатывается</strong>
+                            <p>Ваш заказ принят, начинаем приготовление</p>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-indicator" style="background-color: #2196f3;"></div>
+                        <div class="status-text">
+                            <strong>Готовится</strong>
+                            <p>Шеф-повар готовит ваши блюда</p>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-indicator" style="background-color: #4caf50;"></div>
+                        <div class="status-text">
+                            <strong>Готов к выдаче</strong>
+                            <p>Заказ готов, ожидает курьера или самовывоза</p>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-indicator" style="background-color: #9c27b0;"></div>
+                        <div class="status-text">
+                            <strong>Доставляется</strong>
+                            <p>Курьер в пути к вам</p>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-indicator" style="background-color: #607d8b;"></div>
+                        <div class="status-text">
+                            <strong>Доставлен</strong>
+                            <p>Заказ успешно доставлен. Приятного аппетита!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h3>Частые вопросы</h3>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Как долго готовится заказ?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Среднее время приготовления 25-35 минут. Время доставки зависит от вашего местоположения и составляет 35-45 минут. В праздничные дни время может увеличиться.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Могу ли я изменить заказ?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Изменения возможны в течение 5 минут после оформления заказа. Позвоните нам по телефону +7 (495) 123-45-67. После начала приготовления изменения невозможны.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Что делать, если заказ опоздал?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Если доставка задерживается более чем на 15 минут, напишите нам в поддержку. В некоторых случаях мы предоставляем компенсацию или скидку на следующий заказ.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Как отменить заказ?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Отменить заказ можно по телефону в течение 10 минут после оформления, если он еще не начал готовиться. В остальных случаях отмена невозможна.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="support-section">
+            <div class="support-card">
+                <div class="support-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <div class="support-content">
+                    <h3>Нужна помощь?</h3>
+                    <p>Наша служба поддержки работает ежедневно с 10:00 до 22:00. Мы всегда готовы помочь вам с любыми вопросами.</p>
+                    <div class="support-contacts">
+                        <p><i class="fas fa-phone"></i> +7 (495) 123-45-67</p>
+                        <p><i class="fas fa-envelope"></i> support@gustoitaliano.ru</p>
+                    </div>
+                    <button id="contact-support" class="secondary-btn">
+                        <i class="fas fa-comments"></i> Написать в поддержку
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Модальное окно деталей заказа -->
+    <div id="order-details-modal" class="modal hidden">
+        <div class="modal-content order-details-modal">
+            <button class="modal-close">&times;</button>
+            <div class="modal-body">
+                <h3>Детали заказа <span id="modal-order-number">#0000</span></h3>
+                
+                <div class="order-details">
+                    <div class="detail-section">
+                        <h4>Информация о заказе</h4>
+                        <div class="detail-row">
+                            <span>Номер заказа:</span>
+                            <strong id="detail-order-id">#0000</strong>
+                        </div>
+                        <div class="detail-row">
+                            <span>Дата и время:</span>
+                            <span id="detail-order-date">01.01.2026 12:00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Статус:</span>
+                            <span class="status-badge" id="detail-order-status">Обрабатывается</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Тип заказа:</span>
+                            <span id="detail-order-type">Доставка</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h4>Состав заказа</h4>
+                        <div id="detail-order-items" class="order-items-list">
+                            <!-- Товары будут здесь -->
+                        </div>
+                        <div class="order-total">
+                            <div class="total-row">
+                                <span>Сумма:</span>
+                                <span id="detail-subtotal">0 ₽</span>
+                            </div>
+                            <div class="total-row">
+                                <span>Доставка:</span>
+                                <span id="detail-delivery">0 ₽</span>
+                            </div>
+                            <div class="total-row total">
+                                <span>Итого:</span>
+                                <span id="detail-total">0 ₽</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h4>Контактная информация</h4>
+                        <div class="detail-row">
+                            <span>Имя:</span>
+                            <span id="detail-customer-name">Иван Иванов</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Телефон:</span>
+                            <span id="detail-customer-phone">+7 (999) 123-45-67</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Адрес:</span>
+                            <span id="detail-customer-address">ул. Примерная, 15, кв. 10</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h4>Прогресс выполнения</h4>
+                        <div id="detail-order-progress" class="order-progress">
+                            <!-- Прогресс будет здесь -->
+                        </div>
+                        <div class="estimated-time">
+                            <i class="fas fa-clock"></i>
+                            <span>Примерное время до готовности: <strong id="detail-estimated-time">25 мин</strong></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="modal-actions">
+                    <button id="cancel-order-btn" class="secondary-btn">
+                        <i class="fas fa-times"></i> Отменить заказ
+                    </button>
+                    <button id="reorder-btn" class="checkout-btn">
+                        <i class="fas fa-redo"></i> Повторить заказ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Уведомления -->
+    <div id="notification" class="notification hidden">
+        <div class="notification-content">
+            <span id="notification-text"></span>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/tracking.js"></script>
+    <script src="../js/order.js"></script>
+</body>
+</html>

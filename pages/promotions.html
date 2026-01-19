@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Акции - Gusto Italiano</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Боковое меню -->
+    <nav class="sidebar">
+        <div class="logo-container">
+            <a href="../index.html">
+                <img src="../images/logo.png" alt="Gusto Italiano" class="logo">
+                <h1>Gusto Italiano</h1>
+            </a>
+        </div>
+        
+        <ul class="nav-menu">
+            <li><a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Главная</a></li>
+            <li><a href="menu.html" class="nav-link"><i class="fas fa-utensils"></i> Меню</a></li>
+            <li><a href="promotions.html" class="nav-link active"><i class="fas fa-tag"></i> Акции</a></li>
+            <li><a href="cart.html" class="nav-link"><i class="fas fa-shopping-cart"></i> Корзина <span class="cart-count">0</span></a></li>
+            <li><a href="tracking.html" class="nav-link"><i class="fas fa-shipping-fast"></i> Отслеживание</a></li>
+        </ul>
+        
+        <div class="order-type-selector">
+            <h3>Тип заказа</h3>
+            <div class="order-type-buttons">
+                <button class="order-type-btn active" data-type="delivery">
+                    <i class="fas fa-truck"></i> Доставка
+                </button>
+                <button class="order-type-btn" data-type="restaurant">
+                    <i class="fas fa-utensils"></i> В ресторане
+                </button>
+            </div>
+            
+            <div class="table-selection hidden">
+                <label for="table-number">Номер столика:</label>
+                <select id="table-number">
+                    <option value="1">Столик 1</option>
+                    <option value="2">Столик 2</option>
+                    <option value="3">Столик 3</option>
+                    <option value="4">Столик 4</option>
+                    <option value="5">Столик 5</option>
+                    <option value="6">Столик 6</option>
+                </select>
+            </div>
+            
+            <div class="delivery-info">
+                <p><i class="fas fa-clock"></i> Среднее время доставки: <span id="delivery-time">35-45 мин</span></p>
+                <p><i class="fas fa-clock"></i> Среднее время приготовления: <span id="cooking-time">25-35 мин</span></p>
+            </div>
+        </div>
+        
+        <div class="sidebar-footer">
+            <div class="contact-footer">
+                <p><i class="fas fa-map-marker-alt"></i> ул. Итальянская, 15, Москва</p>
+                <p><i class="fas fa-phone"></i> +7 (495) 123-45-67</p>
+                <p><i class="fas fa-envelope"></i> info@gustoitaliano.ru</p>
+            </div>
+            <p>© 2026 Gusto Italiano</p>
+            <p class="ai-credit">Разработка выполнена с помощью AI в 2026 году</p>
+        </div>
+    </nav>
+
+    <!-- Основной контент -->
+    <main class="main-content">
+        <div class="page-header">
+            <h2>Акции и специальные предложения</h2>
+            <p class="page-subtitle">Воспользуйтесь нашими выгодными предложениями и промокодами</p>
+        </div>
+        
+        <div class="promotion-highlight">
+            <div class="highlight-content">
+                <div class="highlight-badge">
+                    <span>Акция дня</span>
+                </div>
+                <h3>Пицца дня всего за 299 рублей!</h3>
+                <p>Каждый день специальная пицца по специальной цене. Успейте попробовать! Сегодня у нас пицца "Маргарита" с двойной порцией сыра.</p>
+                <div class="highlight-code">
+                    <span>Промокод:</span>
+                    <strong>PIZZADAY</strong>
+                </div>
+                <a href="menu.html?category=pizza" class="cta-button">Заказать сейчас</a>
+            </div>
+            <div class="highlight-image" style="background-image: url('../images/pizza-2.jpg');"></div>
+        </div>
+        
+        <div id="promotions-container" class="promotions-container">
+            <!-- Акции будут загружены через JavaScript -->
+        </div>
+        
+        <div class="promotion-terms">
+            <h3>Условия использования акций</h3>
+            <div class="terms-list">
+                <div class="term-item">
+                    <i class="fas fa-check-circle"></i>
+                    <p>Акции не суммируются между собой, применяется одна наиболее выгодная</p>
+                </div>
+                <div class="term-item">
+                    <i class="fas fa-check-circle"></i>
+                    <p>Промокод необходимо ввести на этапе оформления заказа в корзине</p>
+                </div>
+                <div class="term-item">
+                    <i class="fas fa-check-circle"></i>
+                    <p>Акции действительны до указанной даты или пока есть в наличии</p>
+                </div>
+                <div class="term-item">
+                    <i class="fas fa-check-circle"></i>
+                    <p>Администрация оставляет за собой право изменить условия акций</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="newsletter-section">
+            <div class="newsletter-content">
+                <h3>Подпишитесь на рассылку</h3>
+                <p>Узнавайте первыми о новых акциях и специальных предложениях. Получайте эксклюзивные промокоды!</p>
+                <form id="newsletter-form" class="newsletter-form">
+                    <input type="email" placeholder="Введите ваш email" required>
+                    <button type="submit" class="cta-button">
+                        <i class="fas fa-paper-plane"></i> Подписаться
+                    </button>
+                </form>
+                <p class="newsletter-note">Подписываясь, вы соглашаетесь с политикой конфиденциальности</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Модальное окно -->
+    <div id="item-modal" class="modal hidden">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div class="modal-body">
+                <!-- Контент модального окна -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Уведомления -->
+    <div id="notification" class="notification hidden">
+        <div class="notification-content">
+            <span id="notification-text"></span>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/promotions.js"></script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина - Gusto Italiano</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Боковое меню -->
+    <nav class="sidebar">
+        <div class="logo-container">
+            <a href="../index.html">
+                <img src="../images/logo.png" alt="Gusto Italiano" class="logo">
+                <h1>Gusto Italiano</h1>
+            </a>
+        </div>
+        
+        <ul class="nav-menu">
+            <li><a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Главная</a></li>
+            <li><a href="menu.html" class="nav-link"><i class="fas fa-utensils"></i> Меню</a></li>
+            <li><a href="promotions.html" class="nav-link"><i class="fas fa-tag"></i> Акции</a></li>
+            <li><a href="cart.html" class="nav-link active"><i class="fas fa-shopping-cart"></i> Корзина <span class="cart-count">0</span></a></li>
+            <li><a href="tracking.html" class="nav-link"><i class="fas fa-shipping-fast"></i> Отслеживание</a></li>
+        </ul>
+        
+        <div class="order-type-selector">
+            <h3>Тип заказа</h3>
+            <div class="order-type-buttons">
+                <button class="order-type-btn active" data-type="delivery">
+                    <i class="fas fa-truck"></i> Доставка
+                </button>
+                <button class="order-type-btn" data-type="restaurant">
+                    <i class="fas fa-utensils"></i> В ресторане
+                </button>
+            </div>
+            
+            <div class="table-selection hidden">
+                <label for="table-number">Номер столика:</label>
+                <select id="table-number">
+                    <option value="1">Столик 1</option>
+                    <option value="2">Столик 2</option>
+                    <option value="3">Столик 3</option>
+                    <option value="4">Столик 4</option>
+                    <option value="5">Столик 5</option>
+                    <option value="6">Столик 6</option>
+                </select>
+            </div>
+            
+            <div class="delivery-info">
+                <p><i class="fas fa-clock"></i> Среднее время доставки: <span id="delivery-time">35-45 мин</span></p>
+                <p><i class="fas fa-clock"></i> Среднее время приготовления: <span id="cooking-time">25-35 мин</span></p>
+            </div>
+        </div>
+        
+        <div class="sidebar-footer">
+            <div class="contact-footer">
+                <p><i class="fas fa-map-marker-alt"></i> ул. Итальянская, 15, Москва</p>
+                <p><i class="fas fa-phone"></i> +7 (495) 123-45-67</p>
+                <p><i class="fas fa-envelope"></i> info@gustoitaliano.ru</p>
+            </div>
+            <p>© 2026 Gusto Italiano</p>
+            <p class="ai-credit">Разработка выполнена с помощью AI в 2026 году</p>
+        </div>
+    </nav>
+
+    <!-- Основной контент -->
+    <main class="main-content">
+        <div class="page-header">
+            <h2>Ваша корзина</h2>
+            <p class="page-subtitle">Проверьте ваш заказ перед оформлением</p>
+        </div>
+        
+        <div id="cart-container" class="cart-container">
+            <!-- Корзина будет загружена через JavaScript -->
+        </div>
+        
+        <div class="promo-section">
+            <div class="promo-input">
+                <i class="fas fa-tag"></i>
+                <input type="text" id="promo-code" placeholder="Введите промокод">
+                <button id="apply-promo" class="promo-btn">Применить</button>
+            </div>
+            <div class="active-promo hidden" id="active-promo-display">
+                <span id="active-promo-text"></span>
+                <button id="remove-promo" class="remove-promo-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div class="cart-summary">
+            <div class="summary-header">
+                <h3>Итог заказа</h3>
+                <button id="clear-cart" class="clear-cart-btn">
+                    <i class="fas fa-trash"></i> Очистить корзину
+                </button>
+            </div>
+            
+            <div class="summary-details">
+                <div class="summary-row">
+                    <span>Сумма заказа:</span>
+                    <span id="cart-subtotal">0 ₽</span>
+                </div>
+                <div class="summary-row">
+                    <span>Доставка:</span>
+                    <span id="delivery-cost">0 ₽</span>
+                </div>
+                <div class="summary-row promo-row hidden">
+                    <span>Скидка по промокоду:</span>
+                    <span id="promo-discount">0 ₽</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Итого к оплате:</span>
+                    <span id="cart-total">0 ₽</span>
+                </div>
+            </div>
+            
+            <div class="order-info">
+                <div class="info-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <span>Примерное время приготовления:</span>
+                        <strong id="total-cooking-time">0 мин</strong>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <span>Тип получения:</span>
+                        <strong id="order-type-text">Доставка</strong>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="checkout-actions">
+                <button id="continue-shopping" class="secondary-btn">
+                    <a href="menu.html"><i class="fas fa-utensils"></i> Вернуться в меню</a>
+                </button>
+                <button id="checkout-btn" class="checkout-btn">
+                    <i class="fas fa-shopping-bag"></i> Оформить заказ
+                </button>
+            </div>
+            
+            <div class="payment-methods">
+                <p>Способы оплаты:</p>
+                <div class="payment-icons">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-amex"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="cart-help">
+            <div class="help-card">
+                <i class="fas fa-question-circle"></i>
+                <h4>Нужна помощь?</h4>
+                <p>Если у вас возникли вопросы по заказу, свяжитесь с нами:</p>
+                <p><strong>Телефон:</strong> +7 (495) 123-45-67</p>
+                <p><strong>Email:</strong> support@gustoitaliano.ru</p>
+            </div>
+            
+            <div class="help-card">
+                <i class="fas fa-shield-alt"></i>
+                <h4>Безопасность заказа</h4>
+                <p>Ваши данные защищены. Мы используем безопасное соединение и не храним данные вашей карты.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Модальное окно оформления заказа -->
+    <div id="checkout-modal" class="modal hidden">
+        <div class="modal-content checkout-modal">
+            <button class="modal-close">&times;</button>
+            <div class="modal-body">
+                <h3>Оформление заказа</h3>
+                
+                <form id="checkout-form" class="checkout-form">
+                    <div class="form-section">
+                        <h4>Контактная информация</h4>
+                        <div class="form-group">
+                            <label for="customer-name">Имя *</label>
+                            <input type="text" id="customer-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="customer-phone">Телефон *</label>
+                            <input type="tel" id="customer-phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="customer-email">Email</label>
+                            <input type="email" id="customer-email">
+                        </div>
+                    </div>
+                    
+                    <div class="form-section delivery-section">
+                        <h4>Доставка</h4>
+                        <div class="form-group">
+                            <label for="delivery-address">Адрес доставки *</label>
+                            <input type="text" id="delivery-address" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="delivery-time-select">Время доставки</label>
+                            <select id="delivery-time-select">
+                                <option value="asap">Как можно скорее</option>
+                                <option value="12-14">12:00 - 14:00</option>
+                                <option value="14-16">14:00 - 16:00</option>
+                                <option value="16-18">16:00 - 18:00</option>
+                                <option value="18-20">18:00 - 20:00</option>
+                                <option value="20-22">20:00 - 22:00</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h4>Комментарий к заказу</h4>
+                        <div class="form-group">
+                            <textarea id="order-comment" placeholder="Особые пожелания, аллергии и т.д." rows="3"></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h4>Итог заказа</h4>
+                        <div class="order-summary-modal">
+                            <div class="summary-row">
+                                <span>Сумма:</span>
+                                <span id="modal-subtotal">0 ₽</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Доставка:</span>
+                                <span id="modal-delivery">0 ₽</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>Итого:</span>
+                                <span id="modal-total">0 ₽</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="secondary-btn modal-cancel">Отмена</button>
+                        <button type="submit" class="checkout-btn">
+                            <i class="fas fa-check"></i> Подтвердить заказ
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно успешного заказа -->
+    <div id="success-modal" class="modal hidden">
+        <div class="modal-content success-modal">
+            <div class="modal-body">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3>Заказ успешно оформлен!</h3>
+                <p>Номер вашего заказа: <strong id="order-number">#0000</strong></p>
+                <p>Примерное время доставки: <strong id="estimated-delivery">30-40 мин</strong></p>
+                <p>Статус заказа можно отслеживать на специальной странице</p>
+                <div class="success-actions">
+                    <button id="go-to-tracking" class="checkout-btn">
+                        <i class="fas fa-shipping-fast"></i> Отслеживать заказ
+                    </button>
+                    
+                    <button id="go-to-menu" class="secondary-btn">
+                        <a href="menu.html"><i class="fas fa-utensils"></i> Вернуться в меню</a>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Уведомления -->
+    <div id="notification" class="notification hidden">
+        <div class="notification-content">
+            <span id="notification-text"></span>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/order.js"></script>
+    <script src="../js/promotions.js"></script>
+</body>
+</html>

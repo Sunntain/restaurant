@@ -1,0 +1,291 @@
+/* ===== СТРАНИЦА АКЦИЙ ===== */
+/* Главная акция */
+.promotion-highlight {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xl);
+    background: linear-gradient(135deg, var(--primary-red) 0%, var(--dark-red) 100%);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    margin-bottom: var(--space-2xl);
+    box-shadow: var(--shadow-lg);
+}
+
+.highlight-content {
+    padding: var(--space-2xl);
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.highlight-badge {
+    background: var(--gold);
+    color: var(--dark-red);
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: inline-block;
+    margin-bottom: var(--space-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.highlight-content h3 {
+    font-size: 2rem;
+    color: var(--white);
+    margin-bottom: var(--space-md);
+}
+
+.highlight-content p {
+    font-size: 1.1rem;
+    color: var(--beige);
+    margin-bottom: var(--space-xl);
+    line-height: 1.6;
+}
+
+.highlight-code {
+    background: rgba(255, 255, 255, 0.1);
+    padding: var(--space-md);
+    border-radius: var(--radius);
+    margin-bottom: var(--space-xl);
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    backdrop-filter: blur(10px);
+}
+
+.highlight-code span {
+    color: var(--beige);
+    font-size: 0.9rem;
+}
+
+.highlight-code strong {
+    font-size: 1.2rem;
+    color: var(--gold);
+}
+
+.highlight-image {
+    background-size: cover;
+    background-position: center;
+    min-height: 400px;
+}
+
+/* Сетка акций */
+.promotions-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: var(--space-xl);
+    margin-bottom: var(--space-2xl);
+}
+
+.promotion-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    border-top: 4px solid var(--gold);
+}
+
+.promotion-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+    border-top-color: var(--orange);
+}
+
+.promotion-header {
+    background: linear-gradient(135deg, var(--primary-red) 0%, var(--dark-red) 100%);
+    color: var(--white);
+    padding: var(--space-lg);
+    position: relative;
+    overflow: hidden;
+}
+
+.promotion-header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, var(--gold) 0%, transparent 70%);
+    opacity: 0.2;
+}
+
+.promotion-header h3 {
+    font-size: 1.3rem;
+    color: var(--white);
+    margin-bottom: var(--space-xs);
+    position: relative;
+    z-index: 1;
+}
+
+.promotion-code {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: 0.9rem;
+    position: relative;
+    z-index: 1;
+}
+
+.promotion-code span {
+    color: var(--beige);
+}
+
+.promotion-code strong {
+    color: var(--gold);
+    font-size: 1.1rem;
+}
+
+.promotion-body {
+    padding: var(--space-xl);
+}
+
+.promotion-body p {
+    color: var(--dark-gray);
+    line-height: 1.6;
+    margin-bottom: var(--space-lg);
+}
+
+.promotion-conditions {
+    background: var(--light-gray);
+    padding: var(--space-md);
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    color: var(--dark-gray);
+    margin-bottom: var(--space-lg);
+    border-left: 3px solid var(--primary-red);
+}
+
+.promotion-conditions p {
+    margin-bottom: var(--space-xs);
+}
+
+.use-promotion-btn {
+    width: 100%;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--primary-red) 0%, var(--dark-red) 100%);
+    color: var(--white);
+    border: none;
+    padding: var(--space-md);
+    border-radius: var(--radius);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.use-promotion-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(154, 28, 34, 0.3);
+}
+
+/* Условия акций */
+.promotion-terms {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    box-shadow: var(--shadow);
+    margin-bottom: var(--space-2xl);
+}
+
+.promotion-terms h3 {
+    color: var(--dark-red);
+    margin-bottom: var(--space-lg);
+    text-align: center;
+}
+
+.terms-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--space-lg);
+}
+
+.term-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+}
+
+.term-item i {
+    color: var(--gold);
+    font-size: 1.2rem;
+    margin-top: 2px;
+}
+
+.term-item p {
+    color: var(--dark-gray);
+    line-height: 1.5;
+    margin-bottom: 0;
+}
+
+/* Форма подписки - ИСПРАВЛЕННАЯ */
+.newsletter-section {
+    background: linear-gradient(135deg, var(--primary-red) 0%, var(--dark-red) 100%);
+    border-radius: var(--radius-xl);
+    padding: var(--space-2xl);
+    text-align: center;
+    color: var(--white);
+    box-shadow: var(--shadow-lg);
+}
+
+.newsletter-content {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.newsletter-content h3 {
+    color: var(--white);
+    margin-bottom: var(--space-md);
+    font-size: 1.8rem;
+}
+
+.newsletter-content p {
+    color: var(--beige);
+    margin-bottom: var(--space-xl);
+    line-height: 1.6;
+}
+
+.newsletter-form {
+    display: flex;
+    gap: var(--space-sm);
+    max-width: 500px;
+    margin: 0 auto var(--space-lg);
+}
+
+.newsletter-form input {
+    flex: 1;
+    padding: var(--space-md);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: var(--radius-full);
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--white);
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.newsletter-form input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.newsletter-form input:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 0 3px rgba(225, 187, 62, 0.2);
+}
+
+.newsletter-form button {
+    padding: var(--space-md) var(--space-xl);
+    white-space: nowrap;
+}
+
+.newsletter-note {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 0;
+}

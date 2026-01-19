@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gusto Italiano - Ресторан итальянской кухни</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Боковое меню -->
+    <nav class="sidebar">
+        <div class="logo-container">
+            <a href="index.html">
+                <img src="images/logo.png" alt="Gusto Italiano" class="logo">
+                <h1>Gusto Italiano</h1>
+            </a>
+        </div>
+        
+        <ul class="nav-menu">
+            <li><a href="index.html" class="nav-link active"><i class="fas fa-home"></i> Главная</a></li>
+            <li><a href="pages/menu.html" class="nav-link"><i class="fas fa-utensils"></i> Меню</a></li>
+            <li><a href="pages/promotions.html" class="nav-link"><i class="fas fa-tag"></i> Акции</a></li>
+            <li><a href="pages/cart.html" class="nav-link"><i class="fas fa-shopping-cart"></i> Корзина <span class="cart-count">0</span></a></li>
+            <li><a href="pages/tracking.html" class="nav-link"><i class="fas fa-shipping-fast"></i> Отслеживание</a></li>
+        </ul>
+        
+        <div class="order-type-selector">
+            <h3>Тип заказа</h3>
+            <div class="order-type-buttons">
+                <button class="order-type-btn active" data-type="delivery">
+                    <i class="fas fa-truck"></i> Доставка
+                </button>
+                <button class="order-type-btn" data-type="restaurant">
+                    <i class="fas fa-utensils"></i> В ресторане
+                </button>
+            </div>
+            
+            <div class="table-selection hidden">
+                <label for="table-number">Номер столика:</label>
+                <select id="table-number">
+                    <option value="1">Столик 1</option>
+                    <option value="2">Столик 2</option>
+                    <option value="3">Столик 3</option>
+                    <option value="4">Столик 4</option>
+                    <option value="5">Столик 5</option>
+                    <option value="6">Столик 6</option>
+                </select>
+            </div>
+            
+            <div class="delivery-info">
+                <p><i class="fas fa-clock"></i> Среднее время доставки: <span id="delivery-time">35-45 мин</span></p>
+                <p><i class="fas fa-clock"></i> Среднее время приготовления: <span id="cooking-time">25-35 мин</span></p>
+            </div>
+        </div>
+        
+        <div class="sidebar-footer">
+            <div class="contact-footer">
+                <p><i class="fas fa-map-marker-alt"></i> ул. Итальянская, 15, Москва</p>
+                <p><i class="fas fa-phone"></i> +7 (495) 123-45-67</p>
+                <p><i class="fas fa-envelope"></i> info@gustoitaliano.ru</p>
+            </div>
+            <p>© 2026 Gusto Italiano</p>
+            <p class="ai-credit">Разработка выполнена с помощью AI в 2026 году</p>
+        </div>
+    </nav>
+
+    <!-- Основной контент -->
+    <main class="main-content">
+        <div class="hero-section">
+            <div class="hero-content">
+                <h2>Наслаждайтесь подлинной итальянской кухней</h2>
+                <p>Свежие ингредиенты, традиционные рецепты и непревзойденный вкус. Доставка по всему городу или ужин в нашем уютном ресторане.</p>
+                <a href="pages/menu.html" class="cta-button">Посмотреть меню</a>
+            </div>
+        </div>
+        
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <h3>Свежие ингредиенты</h3>
+                <p>Мы используем только самые свежие и качественные продукты от проверенных поставщиков</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3>Быстрая доставка</h3>
+                <p>Доставка заказа в течение 45 минут или пицца бесплатно. Работаем до 23:00 ежедневно</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-award"></i>
+                </div>
+                <h3>Лучшие шеф-повара</h3>
+                <p>Наши повара обучались в лучших ресторанах Италии и знают секреты настоящей итальянской кухни</p>
+            </div>
+        </div>
+        
+        <div class="categories-preview">
+            <h2>Наши категории блюд</h2>
+            <div class="category-grid">
+                <a href="pages/menu.html?category=pizza" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-pizza-slice"></i>
+                    </div>
+                    <h3>Пицца</h3>
+                </a>
+                <a href="pages/menu.html?category=food" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Основные блюда</h3>
+                </a>
+                <a href="pages/menu.html?category=salad" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Салаты</h3>
+                </a>
+                <a href="pages/menu.html?category=soup" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-bowl-food"></i>
+                    </div>
+                    <h3>Супы</h3>
+                </a>
+                <a href="pages/menu.html?category=dessert" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-ice-cream"></i>
+                    </div>
+                    <h3>Десерты</h3>
+                </a>
+                <a href="pages/menu.html?category=drink" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-glass-cheers"></i>
+                    </div>
+                    <h3>Напитки</h3>
+                </a>
+            </div>
+        </div>
+        
+        <div class="testimonials">
+            <h2>Отзывы наших гостей</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        <p>"Лучшая пицца в городе! Настоящий итальянский вкус. Обязательно буду заказывать снова. Доставка всегда вовремя, еда горячая."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Анна Петрова</h4>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        <p>"Быстрая доставка и горячая еда. Особенно понравилась паста карбонара - просто пальчики оближешь! Цены адекватные, порции большие."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Иван Сидоров</h4>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        <p>"Уютная атмосфера в ресторане и отличное обслуживание. Тирамису - просто божественный десерт! Рекомендую всем любителям итальянской кухни."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Мария Иванова</h4>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Модальное окно -->
+    <div id="item-modal" class="modal hidden">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div class="modal-body">
+                <!-- Контент модального окна -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Уведомления -->
+    <div id="notification" class="notification hidden">
+        <div class="notification-content">
+            <span id="notification-text"></span>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/utils.js"></script>
+</body>
+</html>

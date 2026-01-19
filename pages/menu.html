@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Меню - Gusto Italiano</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Боковое меню -->
+    <nav class="sidebar">
+        <div class="logo-container">
+            <a href="../index.html">
+                <img src="../images/logo.png" alt="Gusto Italiano" class="logo">
+                <h1>Gusto Italiano</h1>
+            </a>
+        </div>
+        
+        <ul class="nav-menu">
+            <li><a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Главная</a></li>
+            <li><a href="menu.html" class="nav-link active"><i class="fas fa-utensils"></i> Меню</a></li>
+            <li><a href="promotions.html" class="nav-link"><i class="fas fa-tag"></i> Акции</a></li>
+            <li><a href="cart.html" class="nav-link"><i class="fas fa-shopping-cart"></i> Корзина <span class="cart-count">0</span></a></li>
+            <li><a href="tracking.html" class="nav-link"><i class="fas fa-shipping-fast"></i> Отслеживание</a></li>
+        </ul>
+        
+        <div class="order-type-selector">
+            <h3>Тип заказа</h3>
+            <div class="order-type-buttons">
+                <button class="order-type-btn active" data-type="delivery">
+                    <i class="fas fa-truck"></i> Доставка
+                </button>
+                <button class="order-type-btn" data-type="restaurant">
+                    <i class="fas fa-utensils"></i> В ресторане
+                </button>
+            </div>
+            
+            <div class="table-selection hidden">
+                <label for="table-number">Номер столика:</label>
+                <select id="table-number">
+                    <option value="1">Столик 1</option>
+                    <option value="2">Столик 2</option>
+                    <option value="3">Столик 3</option>
+                    <option value="4">Столик 4</option>
+                    <option value="5">Столик 5</option>
+                    <option value="6">Столик 6</option>
+                </select>
+            </div>
+            
+            <div class="delivery-info">
+                <p><i class="fas fa-clock"></i> Среднее время доставки: <span id="delivery-time">35-45 мин</span></p>
+                <p><i class="fas fa-clock"></i> Среднее время приготовления: <span id="cooking-time">25-35 мин</span></p>
+            </div>
+        </div>
+        
+        <div class="sidebar-footer">
+            <div class="contact-footer">
+                <p><i class="fas fa-map-marker-alt"></i> ул. Итальянская, 15, Москва</p>
+                <p><i class="fas fa-phone"></i> +7 (495) 123-45-67</p>
+                <p><i class="fas fa-envelope"></i> info@gustoitaliano.ru</p>
+            </div>
+            <p>© 2026 Gusto Italiano</p>
+            <p class="ai-credit">Разработка выполнена с помощью AI в 2026 году</p>
+        </div>
+    </nav>
+
+    <!-- Основной контент -->
+    <main class="main-content">
+        <div class="page-header">
+            <h2>Наше меню</h2>
+            <p class="page-subtitle">Выберите категорию или просмотрите все наши блюда</p>
+            
+            <div class="menu-filters">
+                <button class="filter-btn active" data-category="all">Все блюда</button>
+                <button class="filter-btn" data-category="pizza">Пицца</button>
+                <button class="filter-btn" data-category="food">Основные блюда</button>
+                <button class="filter-btn" data-category="salad">Салаты</button>
+                <button class="filter-btn" data-category="soup">Супы</button>
+                <button class="filter-btn" data-category="dessert">Десерты</button>
+                <button class="filter-btn" data-category="drink">Напитки</button>
+            </div>
+        </div>
+        
+        <div class="search-container">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="menu-search" placeholder="Поиск блюд по названию или ингредиентам...">
+                <button class="clear-search hidden">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div id="menu-items" class="menu-grid">
+            <!-- Меню будет загружено через JavaScript -->
+        </div>
+        
+        <div class="menu-info">
+            <div class="info-card">
+                <div class="info-icon">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <h3>Вегетарианские опции</h3>
+                <p>Многие блюда могут быть приготовлены в вегетарианском варианте. Уточняйте у оператора при заказе.</p>
+            </div>
+            
+            <div class="info-card">
+                <div class="info-icon">
+                    <i class="fas fa-pepper-hot"></i>
+                </div>
+                <h3>Острота блюд</h3>
+                <p>Мы можем регулировать остроту блюд по вашему вкусу. Сообщите об этом при оформлении заказа.</p>
+            </div>
+            
+            <div class="info-card">
+                <div class="info-icon">
+                    <i class="fas fa-allergies"></i>
+                </div>
+                <h3>Аллергены</h3>
+                <p>Если у вас есть аллергия, сообщите нам, и мы позаботимся о безопасности вашего заказа.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Модальное окно -->
+    <div id="item-modal" class="modal hidden">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div class="modal-body">
+                <!-- Контент модального окна -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Уведомления -->
+    <div id="notification" class="notification hidden">
+        <div class="notification-content">
+            <span id="notification-text"></span>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/menu.js"></script>
+    <script src="../js/order.js"></script>
+</body>
+</html>
